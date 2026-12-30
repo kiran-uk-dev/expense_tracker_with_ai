@@ -92,3 +92,44 @@ body {
 .signup-btn:hover {
     text-decoration: underline;
 }
+
+#loginBtn,
+#sendResetBtn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #667eea;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#loginBtn:hover,
+#sendResetBtn:hover {
+    background: #5a6fd6;
+}
+
+#forgotPasswordBtn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid #667eea;
+    border-radius: 8px;
+    background: transparent;
+    color: #5746a8;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#forgotPasswordBtn:hover {
+    background: #f3f4ff;
+}
+
+#forgotPasswordForm {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}

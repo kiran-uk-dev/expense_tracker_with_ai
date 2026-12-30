@@ -1,4 +1,3 @@
-
 const signupForm = document.getElementById('signupForm');
 
 signupForm.addEventListener('submit', async (event) => {
@@ -15,20 +14,21 @@ signupForm.addEventListener('submit', async (event) => {
         message.textContent = 'All fields are required';
         return;
     }
-     try {
-        const response = await axios.post('/api/signup', {
+
+    try {
+        const response = await axios.post('/api/auth/signup', {
             name,
             email,
             password
         });
+
         message.style.color = 'green';
-        message.textContent = data.message;
+        message.textContent = response.data.message || 'Signup successful!';
 
         signupForm.reset();
-
     } catch (error) {
         message.style.color = 'red';
-        message.textContent = 'Unable to connect to server';
+        message.textContent = error.response?.data?.message || 'Unable to connect to server';
         console.error(error);
     }
 });

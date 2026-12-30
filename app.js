@@ -11,6 +11,8 @@ const userRoutes = require('./routes/userRoute');
 const expenseRoutes = require('./routes/expenseRoute');
 const paymentRoutes = require('./routes/paymentRoute');
 const premiumRoutes = require('./routes/premiumRoute');
+const passwordRoutes = require('./routes/passwordRoute');
+
 const app = express();
 
 app.use(express.json());
@@ -35,7 +37,7 @@ app.use('/api/auth', userRoutes);
 app.use('/api/expenses', expenseRoutes);
 app.use('/api/purchase', paymentRoutes);
 app.use('/api/premium', premiumRoutes);
-
+app.use('/password', passwordRoutes);
 sequelize.sync({ alter: true })
     .then(async () => {
         const totals = await Expense.findAll({
