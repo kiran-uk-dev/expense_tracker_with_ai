@@ -6,6 +6,7 @@ const sequelize = require('./utils/database');
 const User = require('./models/user');
 const Expense = require('./models/expense');
 const Order = require('./models/order');
+const ForgotPasswordRequest = require('./models/forgotPasswordRequest');
 
 const userRoutes = require('./routes/userRoute');
 const expenseRoutes = require('./routes/expenseRoute');
@@ -16,12 +17,16 @@ const passwordRoutes = require('./routes/passwordRoute');
 const app = express();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: false })); 
 
 User.hasMany(Expense, { foreignKey: 'user_id' });
 Expense.belongsTo(User, { foreignKey: 'user_id' });
 
 User.hasMany(Order, { foreignKey: 'user_id' });
 Order.belongsTo(User, { foreignKey: 'user_id' });
+
+User.hasMany(ForgotPasswordRequest, { foreignKey: 'user_id' });
+ForgotPasswordRequest.belongsTo(User, { foreignKey: 'user_id' });
 
 app.get('/', (req, res) => {
     res.redirect('/login.html');
